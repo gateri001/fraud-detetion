@@ -1,0 +1,9 @@
+[project]
+name = "fraud-detector"
+version = "0.1.0"
+description = "MVP fraud detector with API and UI"
+requires-python = ">=3.10"
+readme = "docs/README.md"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

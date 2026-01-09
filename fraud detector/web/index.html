@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fraud Detector UI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 20px; }
+    .row { display: flex; gap: 20px; flex-wrap: wrap; }
+    .card { border: 1px solid #ddd; padding: 16px; border-radius: 8px; flex: 1; min-width: 320px; }
+    input, button, select { padding: 8px; margin: 4px 0; width: 100%; }
+    pre { background: #f7f7f7; padding: 12px; border-radius: 6px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>Fraud Detector</h1>
+  <div class="row">
+    <div class="card">
+      <h2>Single transaction score</h2>
+      <label>Amount</label><input id="amount" type="number" step="0.01" value="120.00" />
+      <label>Device change</label><select id="device_change"><option value="0">0</option><option value="1">1</option></select>
+      <label>IP risk</label><select id="ip_risk"><option value="0">0</option><option value="1">1</option></select>
+      <label>Hour (0-23)</label><input id="hour" type="number" min="0" max="23" value="14" />
+      <label>Country mismatch</label><select id="country_mismatch"><option value="0">0</option><option value="1">1</option></select>
+      <label>Merchant score (0–1)</label><input id="merchant_score" type="number" step="0.01" min="0" max="1" value="0.7" />
+      <button onclick="score()">Score transaction</button>
+      <pre id="single_out"></pre>
+    </div>
+    <div class="card">
+      <h2>Batch sample (latest K)</h2>
+      <label>K</label><input id="k" type="number" min="1" max="100" value="10" />
+      <button onclick="batch()">Fetch batch</button>
+      <pre id="batch_out"></pre>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
